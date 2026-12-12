@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AppThemeProvider, useAppTheme } from '@/theme/ThemeProvider';
+import { DatabaseProvider } from '@/database/DatabaseProvider';
 
 function AppShell() {
   const { colors, scheme } = useAppTheme();
@@ -18,5 +19,5 @@ function AppShell() {
 }
 
 export default function RootLayout() {
-  return <SafeAreaProvider><AppThemeProvider><AppShell /></AppThemeProvider></SafeAreaProvider>;
+  return <SafeAreaProvider><AppThemeProvider><DatabaseProvider><AppShell /></DatabaseProvider></AppThemeProvider></SafeAreaProvider>;
 }

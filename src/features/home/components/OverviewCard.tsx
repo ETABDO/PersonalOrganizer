@@ -1,22 +1,33 @@
+import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 
 import { AppCard } from '@/components/ui/AppCard';
 import { AppIcon, type AppIconName } from '@/components/ui/AppIcon';
 import { AppText } from '@/components/ui/AppText';
 import { useAppTheme } from '@/theme/ThemeProvider';
-import { demoDashboard } from '@/features/home/data/demoDashboard';
+import { getDatabase } from '@/database/client';
 
 const metrics: { label: string; value: number; icon: AppIconName }[] = [
-  { label: 'Notes', value: demoDashboard.noteCount, icon: 'notes' },
-  { label: 'Reminders', value: demoDashboard.reminderCount, icon: 'reminders' },
-  { label: 'Folders', value: demoDashboard.folderCount, icon: 'files' },
+  { label: 'Notes', value: 0, icon: 'notes' },
+  { label: 'Reminders', value: 0, icon: 'reminders' },
+  { label: 'Folders', value: 0, icon: 'files' },
 ];
 
 export function OverviewCard() {
   const { colors } = useAppTheme();
+  const [noteCount, setNoteCount] = useState(0);
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    getDatabase().then((database) => database.getFirstAsync<{ count: number }>('SELECT COUNT(*) AS count FROM notes WHERE deleted_at IS NULL'))
+      .then((row) => { if (active) setNoteCount(row?.count ?? 0); })
+      .catch(() => { if (active) setNoteCount(0); });
+    return () => { active = false; };
+  }, []));
+  const currentMetrics = metrics.map((metric) => metric.label === 'Notes' ? { ...metric, value: noteCount } : metric);
   return (
     <AppCard style={styles.card}>
-      {metrics.map((metric) => (
+      {currentMetrics.map((metric) => (
         <View key={metric.label} style={styles.metric}>
           <View style={[styles.iconBox, { backgroundColor: colors.primarySoft }]}>
             <AppIcon name={metric.icon} size={16} tintColor={colors.primary} />
