@@ -19,6 +19,11 @@ function currentDateLabel() {
   return new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date());
 }
 
+function greetingForCurrentTime() {
+  const hour = new Date().getHours();
+  return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+}
+
 export default function HomeScreen() {
   const { colors, scheme, toggleMode } = useAppTheme();
   return (
@@ -30,7 +35,7 @@ export default function HomeScreen() {
               <View style={[styles.brandMark, { backgroundColor: colors.primary }]}><AppIcon name="sparkles" size={13} tintColor="#FFFFFF" /></View>
               <AppText variant="caption" weight="bold" style={[styles.brand, { color: colors.primary }]}>MYLIFE</AppText>
             </View>
-            <AppText variant="title" weight="bold" style={styles.greeting}>Good morning</AppText>
+            <AppText variant="title" weight="bold" style={styles.greeting}>{greetingForCurrentTime()}</AppText>
             <AppText variant="caption" tone="secondary">{currentDateLabel()}</AppText>
           </View>
           <View style={styles.headerActions}>
