@@ -8,6 +8,11 @@ node_modules/
 dist/
 web-build/
 expo-env.d.ts
+.avd-temp/
+.tmp-phase3/
+.npm-cache-phase3/
+.expo-export-check/
+.android-*.png
 
 # Native
 .kotlin/

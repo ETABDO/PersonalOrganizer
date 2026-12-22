@@ -1,9 +1,19 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import * as Notifications from 'expo-notifications';
 
 import { AppThemeProvider, useAppTheme } from '@/theme/ThemeProvider';
 import { DatabaseProvider } from '@/database/DatabaseProvider';
+
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+    shouldShowBanner: true,
+    shouldShowList: true,
+  }),
+});
 
 function AppShell() {
   const { colors, scheme } = useAppTheme();
