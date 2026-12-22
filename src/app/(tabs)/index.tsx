@@ -1,17 +1,18 @@
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppIcon } from '@/components/ui/AppIcon';
 import { AppText } from '@/components/ui/AppText';
 import { IconButton } from '@/components/ui/IconButton';
-import { PreviewBadge } from '@/components/ui/PreviewBadge';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { getDatabase } from '@/database/client';
+import { listRecentTransactions, type Transaction } from '@/features/finance/data/financeRepository';
 import { BalanceCard } from '@/features/home/components/BalanceCard';
 import { OverviewCard } from '@/features/home/components/OverviewCard';
 import { RecentNoteCard } from '@/features/home/components/RecentNoteCard';
 import { UpcomingCard } from '@/features/home/components/UpcomingCard';
-import { demoDashboard } from '@/features/home/data/demoDashboard';
 import { useAppTheme } from '@/theme/ThemeProvider';
 import { spacing } from '@/theme/palette';
 
@@ -26,6 +27,15 @@ function greetingForCurrentTime() {
 
 export default function HomeScreen() {
   const { colors, scheme, toggleMode } = useAppTheme();
+  const [recentTransactions, setRecentTransactions] = useState<Transaction[]>([]);
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    getDatabase().then((database) => listRecentTransactions(database, 2))
+      .then((items) => { if (active) setRecentTransactions(items); })
+      .catch(() => { if (active) setRecentTransactions([]); });
+    return () => { active = false; };
+  }, []));
+
   return (
     <SafeAreaView edges={['top']} style={[styles.safeArea, { backgroundColor: colors.background }]}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -44,8 +54,6 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        <PreviewBadge />
-
         <View><SectionHeading title="Your finances" action="Details" onAction={() => router.navigate('/finance')} /><BalanceCard /></View>
         <View><SectionHeading title="Your overview" action="Explore" onAction={() => router.navigate('/notes')} /><OverviewCard /></View>
         <View><SectionHeading title="Coming up" action="See all" onAction={() => router.navigate('/reminders')} /><UpcomingCard /></View>
@@ -54,7 +62,7 @@ export default function HomeScreen() {
         <View>
           <SectionHeading title="Recent activity" action="See all" onAction={() => router.navigate('/finance')} />
           <View style={[styles.activityCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-            {demoDashboard.recentTransactions.map((transaction, index) => (
+            {recentTransactions.length ? recentTransactions.map((transaction, index) => (
               <View key={transaction.id} style={[styles.transaction, index > 0 && { borderTopColor: colors.border, borderTopWidth: 1 }]}>
                 <View style={[styles.transactionIcon, { backgroundColor: transaction.kind === 'income' ? `${colors.success}18` : colors.primarySoft }]}>
                   <AppIcon name={transaction.kind === 'income' ? 'arrowUpRight' : 'receipt'} size={16} tintColor={transaction.kind === 'income' ? colors.success : colors.primary} />
@@ -63,13 +71,11 @@ export default function HomeScreen() {
                   <AppText weight="semibold" numberOfLines={1}>{transaction.title}</AppText>
                   <AppText variant="caption" tone="secondary">{transaction.category}</AppText>
                 </View>
-                <AppText variant="caption" weight="semibold" style={{ color: transaction.kind === 'income' ? colors.success : colors.text }}>{transaction.amount}</AppText>
+                <AppText variant="caption" weight="semibold" style={{ color: transaction.kind === 'income' ? colors.success : colors.text }}>{transaction.kind === 'income' ? '+' : '−'}{new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(transaction.amount_minor / 100)} MAD</AppText>
               </View>
-            ))}
+            )) : <AppText variant="caption" tone="secondary" style={styles.activityEmpty}>No transactions yet</AppText>}
           </View>
         </View>
-
-        <AppText variant="caption" tone="tertiary" style={styles.footerNote}>Sample content only · Your personal data will appear here in a later phase.</AppText>
       </ScrollView>
     </SafeAreaView>
   );
@@ -90,5 +96,5 @@ const styles = StyleSheet.create({
   transaction: { minHeight: 65, flexDirection: 'row', alignItems: 'center', gap: 11, paddingVertical: 9 },
   transactionIcon: { width: 38, height: 38, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   transactionCopy: { flex: 1, gap: 3 },
-  footerNote: { textAlign: 'center', marginTop: -8, lineHeight: 17 },
+  activityEmpty: { textAlign: 'center', paddingVertical: 20 },
 });

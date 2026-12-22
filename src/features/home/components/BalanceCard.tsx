@@ -1,43 +1,50 @@
+import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useFocusEffect } from 'expo-router';
 
 import { AppIcon } from '@/components/ui/AppIcon';
 import { AppText } from '@/components/ui/AppText';
-import { demoDashboard } from '@/features/home/data/demoDashboard';
+import { getDatabase } from '@/database/client';
+import { getFinanceSummary } from '@/features/finance/data/financeRepository';
+
+function currency(amountMinor: number) {
+  return new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amountMinor / 100);
+}
 
 export function BalanceCard() {
+  const [balanceMinor, setBalanceMinor] = useState(0);
+  const [incomeMinor, setIncomeMinor] = useState(0);
+  const [expenseMinor, setExpenseMinor] = useState(0);
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    const month = new Date();
+    const start = new Date(month.getFullYear(), month.getMonth(), 1).toISOString();
+    const end = new Date(month.getFullYear(), month.getMonth() + 1, 1).toISOString();
+    getDatabase().then((database) => getFinanceSummary(database, start, end)).then((summary) => {
+      if (active) {
+        setBalanceMinor(summary.balance_minor);
+        setIncomeMinor(summary.income_minor);
+        setExpenseMinor(summary.expense_minor);
+      }
+    }).catch(() => { if (active) { setBalanceMinor(0); setIncomeMinor(0); setExpenseMinor(0); } });
+    return () => { active = false; };
+  }, []));
+
   return (
     <View style={styles.card}>
       <View style={styles.glow} />
       <View style={styles.topRow}>
         <View>
           <AppText variant="caption" tone="inverse" weight="medium" style={styles.kicker}>AVAILABLE BALANCE</AppText>
-          <View style={styles.amountRow}>
-            <AppText tone="inverse" weight="bold" style={styles.amount}>{demoDashboard.balance}</AppText>
-            <AppText tone="inverse" variant="caption" weight="semibold" style={styles.currency}>MAD</AppText>
-          </View>
+          <View style={styles.amountRow}><AppText tone="inverse" weight="bold" style={styles.amount}>{currency(balanceMinor)}</AppText><AppText tone="inverse" variant="caption" weight="semibold" style={styles.currency}>MAD</AppText></View>
         </View>
         <View style={styles.walletIcon}><AppIcon name="wallet" size={20} tintColor="#FFFFFF" /></View>
       </View>
       <View style={styles.divider} />
       <View style={styles.bottomRow}>
-        <View style={styles.metric}>
-          <View style={styles.metricLabel}>
-            <View style={[styles.dot, { backgroundColor: '#A7F3D0' }]} />
-            <AppText variant="caption" tone="inverse" style={styles.metricCaption}>Income</AppText>
-          </View>
-          <AppText tone="inverse" weight="semibold" style={styles.metricValue}>+{demoDashboard.income}</AppText>
-        </View>
-        <View style={styles.metric}>
-          <View style={styles.metricLabel}>
-            <View style={[styles.dot, { backgroundColor: '#FCD34D' }]} />
-            <AppText variant="caption" tone="inverse" style={styles.metricCaption}>Spent</AppText>
-          </View>
-          <AppText tone="inverse" weight="semibold" style={styles.metricValue}>−{demoDashboard.spending}</AppText>
-        </View>
-        <View style={styles.period}>
-          <AppText tone="inverse" variant="caption" weight="medium">THIS MONTH</AppText>
-          <AppIcon name="arrowUpRight" size={15} tintColor="#FFFFFF" />
-        </View>
+        <View style={styles.metric}><View style={styles.metricLabel}><View style={[styles.dot, { backgroundColor: '#A7F3D0' }]} /><AppText variant="caption" tone="inverse" style={styles.metricCaption}>Income</AppText></View><AppText tone="inverse" weight="semibold" style={styles.metricValue}>+{currency(incomeMinor)}</AppText></View>
+        <View style={styles.metric}><View style={styles.metricLabel}><View style={[styles.dot, { backgroundColor: '#FCD34D' }]} /><AppText variant="caption" tone="inverse" style={styles.metricCaption}>Spent</AppText></View><AppText tone="inverse" weight="semibold" style={styles.metricValue}>−{currency(expenseMinor)}</AppText></View>
+        <View style={styles.period}><AppText tone="inverse" variant="caption" weight="medium">THIS MONTH</AppText><AppIcon name="arrowUpRight" size={15} tintColor="#FFFFFF" /></View>
       </View>
     </View>
   );

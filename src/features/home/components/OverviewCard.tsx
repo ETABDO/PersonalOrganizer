@@ -16,25 +16,25 @@ const metrics: { label: string; value: number; icon: AppIconName }[] = [
 
 export function OverviewCard() {
   const { colors } = useAppTheme();
-  const [noteCount, setNoteCount] = useState(0);
-  const [reminderCount, setReminderCount] = useState(0);
+  const [counts, setCounts] = useState({ notes: 0, reminders: 0, folders: 0 });
   useFocusEffect(useCallback(() => {
     let active = true;
     getDatabase().then(async (database) => {
-      const [notes, reminders] = await Promise.all([
+      const [notes, reminders, folders] = await Promise.all([
         database.getFirstAsync<{ count: number }>('SELECT COUNT(*) AS count FROM notes WHERE deleted_at IS NULL'),
         database.getFirstAsync<{ count: number }>('SELECT COUNT(*) AS count FROM reminders WHERE is_completed = 0'),
+        database.getFirstAsync<{ count: number }>('SELECT COUNT(*) AS count FROM folders'),
       ]);
       if (active) {
-        setNoteCount(notes?.count ?? 0);
-        setReminderCount(reminders?.count ?? 0);
+        setCounts({ notes: notes?.count ?? 0, reminders: reminders?.count ?? 0, folders: folders?.count ?? 0 });
       }
-    }).catch(() => { if (active) { setNoteCount(0); setReminderCount(0); } });
+    }).catch(() => { if (active) setCounts({ notes: 0, reminders: 0, folders: 0 }); });
     return () => { active = false; };
   }, []));
-  const currentMetrics = metrics.map((metric) => metric.label === 'Notes'
-    ? { ...metric, value: noteCount }
-    : metric.label === 'Reminders' ? { ...metric, value: reminderCount } : metric);
+  const currentMetrics = metrics.map((metric) => ({
+    ...metric,
+    value: metric.label === 'Notes' ? counts.notes : metric.label === 'Reminders' ? counts.reminders : counts.folders,
+  }));
   return (
     <AppCard style={styles.card}>
       {currentMetrics.map((metric) => (
