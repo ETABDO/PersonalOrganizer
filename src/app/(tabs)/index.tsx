@@ -49,6 +49,7 @@ export default function HomeScreen() {
             <AppText variant="caption" tone="secondary">{currentDateLabel()}</AppText>
           </View>
           <View style={styles.headerActions}>
+            <IconButton icon="search" label="Search all data" onPress={() => router.push('/search')} />
             <IconButton icon={scheme === 'dark' ? 'sun' : 'moon'} label={`Switch to ${scheme === 'dark' ? 'light' : 'dark'} theme`} onPress={toggleMode} />
             <View style={[styles.avatar, { backgroundColor: colors.primarySoft }]}><AppText weight="bold" style={{ color: colors.primary, fontSize: 13 }}>M</AppText></View>
           </View>

@@ -22,6 +22,7 @@ function AppShell() {
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <Stack screenOptions={{ contentStyle: { backgroundColor: colors.background }, headerShown: false }}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="search" options={{ presentation: 'modal' }} />
         <Stack.Screen name="+not-found" options={{ headerShown: true, title: 'Page not found' }} />
       </Stack>
     </>
