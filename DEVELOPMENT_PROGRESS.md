@@ -12,7 +12,7 @@ MyLife is an Android-first, offline personal organizer built with React Native, 
 | 2 | SQLite dashboard data and complete Notes module | Implemented; static checks and Android bundle export pass; emulator screen review pending | `4401323` (`feat: add offline SQLite notes module`) |
 | 3 | Reminders, calendar, repeat rules, and local notifications | Implemented; static checks and Android bundle export pass; emulator screen review pending | `3048b1b` (`feat: add calendar reminders and local notifications`) |
 | 4 | Hierarchical folders, private file imports, file operations, and storage display | Implemented; static checks and Android bundle export pass; emulator screen review pending | `49bfaf0` (`feat: add private file and folder management`) |
-| 5 | Finance transactions, MAD balance, filters, statistics, and charts | Pending | — |
+| 5 | Finance transactions, MAD balance, filters, statistics, and charts | Implemented; static checks, audit, and Android bundle export pass; emulator screen review pending | `3eda32a` (`feat: add MAD finance tracking and charts`) |
 | 6 | Global local search, complete French/English localization, and settings | Pending | — |
 | 7 | Validated local archive export and restore, including imported files | Pending | — |
 | 8 | Cross-phase validation, corrections, performance review, and Android APK build | Pending | — |
@@ -47,12 +47,13 @@ MyLife is an Android-first, offline personal organizer built with React Native, 
 - A scoped npm override keeps Expo fingerprint on patched `minimatch` 11.0.12; `npm audit` reports zero vulnerabilities. A separate override updates plist to 5.2.2; npm audit reports zero vulnerabilities.
 - Node.js, npm, Java, and Android `adb` are installed. Android emulator rendering has been reviewed in light and dark themes, and all five tabs were opened.
 - TypeScript validation, Expo lint, Expo dependency check, Android JavaScript bundle export, and npm audit passed during Phase 1; npm audit reported zero vulnerabilities.
-- Android tab navigation now includes the device bottom safe area. Notes, Reminders, and Files are implemented; Finance remains a placeholder for its later delivery phase.
+- Android tab navigation now includes the device bottom safe area. Notes, Reminders, Files, and Finance are implemented; runtime review on the current emulator remains pending.
 - Phase 1 safe-area correction was committed and pushed as `a8ae0d6`.
 - Phase 2 adds versioned SQLite schema migrations, local note create/edit/delete, pinning, category filters, text search, and live Home note count/recent note data. TypeScript, lint, and Android bundle export pass. Emulator UI review remains outstanding because Expo Go did not install on the current emulator.
 - Phase 3 adds a local reminder list, a weekly calendar strip, date/time selection, daily/weekly/monthly repeats, completion, deletion, and scheduled device notifications. Recurring notifications start on the next matching occurrence; monthly reminders use days 1-28. TypeScript, lint, and Android bundle export pass; emulator UI review remains outstanding.
 
 - Phase 4 adds hierarchical folders, private document imports, local preview, rename, move, delete, and storage usage display. TypeScript, lint, npm audit, and Android bundle export pass; emulator UI review remains outstanding.
+- Phase 5 adds MAD income/expense transactions, a calculated balance and opening balance, month/type filters, category spending bars, and live finance data on Home. Amounts are stored as integer centimes. TypeScript, lint, npm audit, and Android bundle export pass; emulator UI review remains outstanding.
 ## Known issues
 
 - Expo Go installation did not finish on the current emulator, so runtime and notification delivery remain unverified. Verify Notes and Reminders on a compatible Expo Go or development build before marking these phases complete.
