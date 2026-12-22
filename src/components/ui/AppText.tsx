@@ -2,6 +2,7 @@ import { Text, type TextProps, type TextStyle } from 'react-native';
 
 import { useAppTheme } from '@/theme/ThemeProvider';
 import { typeScale } from '@/theme/palette';
+import { translateText } from '@/i18n/text';
 
 type Props = TextProps & {
   variant?: 'display' | 'title' | 'section' | 'body' | 'caption';
@@ -13,8 +14,8 @@ const weights: Record<NonNullable<Props['weight']>, TextStyle['fontWeight']> = {
   regular: '400', medium: '500', semibold: '600', bold: '700',
 };
 
-export function AppText({ variant = 'body', tone = 'primary', weight = 'regular', style, ...props }: Props) {
-  const { colors } = useAppTheme();
+export function AppText({ variant = 'body', tone = 'primary', weight = 'regular', style, children, ...props }: Props) {
+  const { colors, language } = useAppTheme();
   const color = tone === 'inverse'
     ? '#FFFFFF'
     : tone === 'secondary'
@@ -23,5 +24,6 @@ export function AppText({ variant = 'body', tone = 'primary', weight = 'regular'
         ? colors.textTertiary
         : colors.text;
 
-  return <Text {...props} style={[{ color, fontSize: typeScale[variant], fontWeight: weights[weight] }, style]} />;
+  const content = typeof children === 'string' ? translateText(children, language) : children;
+  return <Text {...props} style={[{ color, fontSize: typeScale[variant], fontWeight: weights[weight] }, style]}>{content}</Text>;
 }
