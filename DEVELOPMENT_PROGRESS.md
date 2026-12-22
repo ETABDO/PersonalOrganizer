@@ -13,8 +13,8 @@ MyLife is an Android-first, offline personal organizer built with React Native, 
 | 3 | Reminders, calendar, repeat rules, and local notifications | Implemented; static checks and Android bundle export pass; emulator screen review pending | `3048b1b` (`feat: add calendar reminders and local notifications`) |
 | 4 | Hierarchical folders, private file imports, file operations, and storage display | Implemented; static checks and Android bundle export pass; emulator screen review pending | `49bfaf0` (`feat: add private file and folder management`) |
 | 5 | Finance transactions, MAD balance, filters, statistics, and charts | Implemented; static checks, audit, and Android bundle export pass; emulator screen review pending | `3eda32a` (`feat: add MAD finance tracking and charts`) |
-| 6 | Global local search, complete French/English localization, and settings | Pending | — |
-| 7 | Validated local archive export and restore, including imported files | Pending | — |
+| 6 | Global local search, complete French/English localization, and settings | Search and persisted settings implemented; localization across module screens remains incomplete | `d9479dd`, `b1845a1` |
+| 7 | Validated local archive export and restore, including imported files | Implemented; TypeScript, lint, and Android bundle export pass; on-device restore review pending | `a7b91e2` |
 | 8 | Cross-phase validation, corrections, performance review, and Android APK build | Pending | — |
 
 ## Phase 1 implementation plan
@@ -54,6 +54,8 @@ MyLife is an Android-first, offline personal organizer built with React Native, 
 
 - Phase 4 adds hierarchical folders, private document imports, local preview, rename, move, delete, and storage usage display. TypeScript, lint, npm audit, and Android bundle export pass; emulator UI review remains outstanding.
 - Phase 5 adds MAD income/expense transactions, a calculated balance and opening balance, month/type filters, category spending bars, and live finance data on Home. Amounts are stored as integer centimes. TypeScript, lint, npm audit, and Android bundle export pass; emulator UI review remains outstanding.
+- Phase 6 adds local global search for notes, reminders, files/folders, and transactions. Settings persist system/light/dark theme and English/French language choice in SQLite. Search and settings commits are pushed; the language choice is not yet applied to every screen, so localization remains incomplete.
+- Phase 7 adds JSON backup export through the system share sheet and restore with replacement confirmation. Archives include private file contents as base64 and validate their format before restore. TypeScript, lint, and Android bundle export pass; runtime backup/restore review remains outstanding.
 ## Known issues
 
 - Expo Go installation did not finish on the current emulator, so runtime and notification delivery remain unverified. Verify Notes and Reminders on a compatible Expo Go or development build before marking these phases complete.
