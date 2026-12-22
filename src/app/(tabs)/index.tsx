@@ -16,17 +16,18 @@ import { UpcomingCard } from '@/features/home/components/UpcomingCard';
 import { useAppTheme } from '@/theme/ThemeProvider';
 import { spacing } from '@/theme/palette';
 
-function currentDateLabel() {
-  return new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date());
+function currentDateLabel(language: 'en' | 'fr') {
+  return new Intl.DateTimeFormat(language === 'fr' ? 'fr-FR' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date());
 }
 
-function greetingForCurrentTime() {
+function greetingForCurrentTime(language: 'en' | 'fr') {
   const hour = new Date().getHours();
+  if (language === 'fr') return hour < 12 ? 'Bonjour' : hour < 17 ? 'Bon après-midi' : 'Bonsoir';
   return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 }
 
 export default function HomeScreen() {
-  const { colors, scheme, toggleMode } = useAppTheme();
+  const { colors, scheme, toggleMode, language } = useAppTheme();
   const [recentTransactions, setRecentTransactions] = useState<Transaction[]>([]);
   useFocusEffect(useCallback(() => {
     let active = true;
@@ -45,8 +46,8 @@ export default function HomeScreen() {
               <View style={[styles.brandMark, { backgroundColor: colors.primary }]}><AppIcon name="sparkles" size={13} tintColor="#FFFFFF" /></View>
               <AppText variant="caption" weight="bold" style={[styles.brand, { color: colors.primary }]}>MYLIFE</AppText>
             </View>
-            <AppText variant="title" weight="bold" style={styles.greeting}>{greetingForCurrentTime()}</AppText>
-            <AppText variant="caption" tone="secondary">{currentDateLabel()}</AppText>
+            <AppText variant="title" weight="bold" style={styles.greeting}>{greetingForCurrentTime(language)}</AppText>
+            <AppText variant="caption" tone="secondary">{currentDateLabel(language)}</AppText>
           </View>
           <View style={styles.headerActions}>
             <IconButton icon="search" label="Search all data" onPress={() => router.push('/search')} />

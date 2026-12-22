@@ -26,6 +26,20 @@ const fr: Record<string, string> = {
   'Export backup': 'Exporter la sauvegarde', 'Restore backup': 'Restaurer la sauvegarde',
   'Backup created': 'Sauvegarde créée', 'Backup failed': 'Échec de la sauvegarde', 'Replace local data?': 'Remplacer les données locales ?',
   'Backup restored': 'Sauvegarde restaurée', 'Restore failed': 'Échec de la restauration',
+  'Private storage': 'Stockage privé', 'This folder is empty': 'Ce dossier est vide',
+  'Create a folder or import a document to keep it private on this device.': 'Créez un dossier ou importez un document pour le garder privé sur cet appareil.',
+  'Rename folder': 'Renommer le dossier', 'Delete folder': 'Supprimer le dossier', 'Move to folder': 'Déplacer vers un dossier',
+  'Rename file': 'Renommer le fichier', 'Delete file': 'Supprimer le fichier', 'Opening your private files…': 'Ouverture de vos fichiers privés…',
+  'Opening your private notes…': 'Ouverture de vos notes privées…', 'Opening your reminders…': 'Ouverture de vos rappels…',
+  'Expense categories will appear here.': 'Les catégories de dépenses apparaîtront ici.',
+  'Opening balance': 'Solde initial', 'Set the amount before your recorded transactions.': 'Définissez le montant avant vos transactions enregistrées.',
+  Save: 'Enregistrer', 'New note': 'Nouvelle note', 'Edit note': 'Modifier la note', 'Delete note': 'Supprimer la note',
+  Pin: 'Épingler', Unpin: 'Désépingler', 'No notes match your search': 'Aucune note ne correspond à votre recherche',
+  'No notes in this category': 'Aucune note dans cette catégorie',
+  'No reminders': 'Aucun rappel', 'All reminders': 'Tous les rappels', 'Today': 'Aujourd’hui', 'Tomorrow': 'Demain',
+  Daily: 'Chaque jour', Weekly: 'Chaque semaine', Monthly: 'Chaque mois', Never: 'Jamais',
+  'Search titles, note text, categories, reminders, file names, and transactions stored on this device.': 'Recherchez des titres, notes, catégories, rappels, fichiers et transactions enregistrés sur cet appareil.',
+  'Searching on this device…': 'Recherche sur cet appareil…', 'French': 'Français',
 };
 
 export function translateText(value: string, language: 'en' | 'fr') {
