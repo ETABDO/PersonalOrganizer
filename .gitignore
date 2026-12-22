@@ -11,6 +11,8 @@ expo-env.d.ts
 .avd-temp/
 .tmp-phase3/
 .npm-cache-phase3/
+.tmp-*/
+.npm-cache-*/
 .expo-export-check/
 .android-*.png
 
