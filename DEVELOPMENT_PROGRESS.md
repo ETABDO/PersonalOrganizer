@@ -11,7 +11,7 @@ MyLife is an Android-first, offline personal organizer built with React Native, 
 | 1 | Expo and TypeScript foundation, modular architecture, design system, themes, reusable UI, five-tab navigation, and a Home screen with clearly labeled demo data | Complete; Android light/dark rendering and navigation safe area reviewed | `a8ae0d6` (`fix: respect Android tab navigation safe area`) |
 | 2 | SQLite dashboard data and complete Notes module | Implemented; static checks and Android bundle export pass; emulator screen review pending | `4401323` (`feat: add offline SQLite notes module`) |
 | 3 | Reminders, calendar, repeat rules, and local notifications | Implemented; static checks and Android bundle export pass; emulator screen review pending | `3048b1b` (`feat: add calendar reminders and local notifications`) |
-| 4 | Hierarchical folders, private file imports, file operations, and storage display | Pending | — |
+| 4 | Hierarchical folders, private file imports, file operations, and storage display | Implemented; static checks and Android bundle export pass; emulator screen review pending | `49bfaf0` (`feat: add private file and folder management`) |
 | 5 | Finance transactions, MAD balance, filters, statistics, and charts | Pending | — |
 | 6 | Global local search, complete French/English localization, and settings | Pending | — |
 | 7 | Validated local archive export and restore, including imported files | Pending | — |
@@ -44,14 +44,15 @@ MyLife is an Android-first, offline personal organizer built with React Native, 
 - Git remote: `origin` is `https://github.com/ETABDO/PersonalOrganizer.git`; work is tracked on `main`.
 - The Expo SDK 58 project, modular routes, reusable design primitives, theme toggle, five navigation tabs, and clearly labeled Home preview are implemented locally.
 - TypeScript validation, Expo lint, the Expo dependency check, and the Android JavaScript bundle have passed.
-- A scoped npm override keeps Expo fingerprint on patched `minimatch` 11.0.12; `npm audit` reports zero vulnerabilities.
+- A scoped npm override keeps Expo fingerprint on patched `minimatch` 11.0.12; `npm audit` reports zero vulnerabilities. A separate override updates plist to 5.2.2; npm audit reports zero vulnerabilities.
 - Node.js, npm, Java, and Android `adb` are installed. Android emulator rendering has been reviewed in light and dark themes, and all five tabs were opened.
 - TypeScript validation, Expo lint, Expo dependency check, Android JavaScript bundle export, and npm audit passed during Phase 1; npm audit reported zero vulnerabilities.
-- Android tab navigation now includes the device bottom safe area. Notes and Reminders are implemented; Files and Finance remain placeholders for their later delivery phases.
+- Android tab navigation now includes the device bottom safe area. Notes, Reminders, and Files are implemented; Finance remains a placeholder for its later delivery phase.
 - Phase 1 safe-area correction was committed and pushed as `a8ae0d6`.
 - Phase 2 adds versioned SQLite schema migrations, local note create/edit/delete, pinning, category filters, text search, and live Home note count/recent note data. TypeScript, lint, and Android bundle export pass. Emulator UI review remains outstanding because Expo Go did not install on the current emulator.
 - Phase 3 adds a local reminder list, a weekly calendar strip, date/time selection, daily/weekly/monthly repeats, completion, deletion, and scheduled device notifications. Recurring notifications start on the next matching occurrence; monthly reminders use days 1-28. TypeScript, lint, and Android bundle export pass; emulator UI review remains outstanding.
 
+- Phase 4 adds hierarchical folders, private document imports, local preview, rename, move, delete, and storage usage display. TypeScript, lint, npm audit, and Android bundle export pass; emulator UI review remains outstanding.
 ## Known issues
 
 - Expo Go installation did not finish on the current emulator, so runtime and notification delivery remain unverified. Verify Notes and Reminders on a compatible Expo Go or development build before marking these phases complete.
