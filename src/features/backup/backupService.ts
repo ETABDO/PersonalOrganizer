@@ -9,7 +9,7 @@ type Backup = { format: 'mylife-backup'; version: 1; createdAt: string; tables: 
 
 export async function createBackup(database: SQLiteDatabase) {
   const tables = {} as Backup['tables'];
-  for (const table of TABLES) tables[table] = await database.getAllAsync<Row>(`SELECT * FROM ${table}`);
+  for (const table of TABLES) tables[table] = await database.getAllAsync<Row>(`SELECT * FROM ${table} ORDER BY ${table === 'settings' ? 'key' : 'id'}`);
   const fileContents: Record<string, string> = {};
   for (const row of tables.files) {
     const uri = row.local_uri;
