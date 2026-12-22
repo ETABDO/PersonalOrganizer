@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppIcon } from '@/components/ui/AppIcon';
@@ -51,7 +51,7 @@ export default function HomeScreen() {
           <View style={styles.headerActions}>
             <IconButton icon="search" label="Search all data" onPress={() => router.push('/search')} />
             <IconButton icon={scheme === 'dark' ? 'sun' : 'moon'} label={`Switch to ${scheme === 'dark' ? 'light' : 'dark'} theme`} onPress={toggleMode} />
-            <View style={[styles.avatar, { backgroundColor: colors.primarySoft }]}><AppText weight="bold" style={{ color: colors.primary, fontSize: 13 }}>M</AppText></View>
+            <Pressable accessibilityRole="button" accessibilityLabel="Open settings" onPress={() => router.push('/settings')} style={[styles.avatar, { backgroundColor: colors.primarySoft }]}><AppText weight="bold" style={{ color: colors.primary, fontSize: 13 }}>M</AppText></Pressable>
           </View>
         </View>
 
